@@ -1,10 +1,10 @@
 // Vela owns only its scoped shell cache. Private API/media responses bypass it.
-const VERSION='pwa-auth-call-capture-v3';
+const VERSION='pwa-auth-call-capture-v4';
 // Cache Storage is shared across all projects on this GitHub Pages origin.
 const PREFIX='vela-next-shell-'+new URL(self.registration.scope).pathname+'-';
 const CACHE=PREFIX+VERSION;
 const ROOT=new URL('./',self.registration.scope).href;
-const PRECACHE=["./","./manifest.webmanifest","./favicon.svg","./vela-mark.svg","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./icons/maskable-512.png","./assets/index-call-capture-v3.css","./assets/firebase-DyULIRGG.js","./assets/index-call-capture-v3.js","./assets/chat-camera-capture-v3.js","./assets/paper-capture-v3.js","./assets/arcade-capture-v3.js"];
+const PRECACHE=["./","./manifest.webmanifest","./favicon.svg","./vela-mark.svg","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./icons/maskable-512.png","./assets/index-call-capture-v4.css","./assets/firebase-DyULIRGG.js","./assets/index-call-capture-v4.js","./assets/chat-camera-capture-v4.js","./assets/paper-capture-v4.js","./assets/arcade-capture-v4.js"];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(PRECACHE.map(path=>new Request(new URL(path,ROOT),{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(PREFIX)&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
