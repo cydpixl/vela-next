@@ -199,10 +199,10 @@ function vr(e,t){
      });return active;
    }
    try{
-     const active=draw();if(photo&&!active){k(g,g.scope==="other"?"Their camera isn’t ready. Ask them to turn it on.":g.scope==="me"?"Turn on your camera and try again.":"Turn on a camera and try again.");return}
+     let active=draw();if(photo){for(let attempt=0;!active&&attempt<20&&c===g&&v(g);attempt++){await new Promise(resolve=>setTimeout(resolve,100));active=draw()}if(c!==g||!v(g)){k(g);return}}if(photo&&!active){k(g,g.scope==="other"?"Their camera isn’t ready. Ask them to turn it on.":g.scope==="me"?"Turn on your camera and try again.":"Turn on a camera and try again.");return}
      if(photo){
        if(g.peers.some(({link})=>!Oe(link,{t:"start",id:g.id}))){k(g);return}
-       canvas.toBlob(blob=>{if(c!==g||!v(g)){k(g);return}k(g,"",false);if(blob)en(new File([blob],"Vela screenshot.png",{type:"image/png"}),file=>d(g.cid,file));else K("Screenshot could not be saved.")},"image/png");return;
+       const blob=await new Promise(resolve=>{let settled=false;const finish=value=>{if(!settled){settled=true;resolve(value)}};const fallback=()=>{try{const raw=atob(canvas.toDataURL("image/jpeg",.94).split(",")[1]);finish(new Blob([Uint8Array.from(raw,ch=>ch.charCodeAt(0))],{type:"image/jpeg"}))}catch{finish(null)}};setTimeout(fallback,1500);try{canvas.toBlob(value=>value?finish(value):fallback(),"image/jpeg",.94)}catch{fallback()}});if(c!==g||!v(g)){k(g);return}k(g,"",false);if(blob?.size){const flash=document.createElement("div");flash.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:99999;background:#b9faff;box-shadow:inset 0 0 70px #36dfff";document.body.append(flash);if(flash.animate)flash.animate([{opacity:.65},{opacity:0}],{duration:320,fill:"forwards"});setTimeout(()=>flash.remove(),350);en(new File([blob],"Vela screenshot.jpg",{type:"image/jpeg"}),file=>d(g.cid,file));K("Photo captured.")}else K("Screenshot could not be saved.");return;
      }
      output=canvas.captureStream(24);
      const AC=window.AudioContext||window.webkitAudioContext;
