@@ -1,5 +1,5 @@
 // Vela owns only its scoped shell cache. Private API/media responses bypass it.
-const VERSION='pwa-wake-v8';
+const VERSION='pwa-call-layout-v9';
 // Cache Storage is shared across all projects on this GitHub Pages origin.
 const PREFIX='vela-next-shell-'+new URL(self.registration.scope).pathname+'-';
 const CACHE=PREFIX+VERSION;
