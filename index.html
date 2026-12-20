@@ -75,7 +75,40 @@ body.stage-here .call-stage .call-controls>*{flex-shrink:0}
 body.stage-here .call-stage .call-body{min-height:80px}
 body.stage-here .call-stage .call-top-actions .icon-btn{width:26px;height:26px}
 }
-</style></head>
+</style><style id="mobile-call-minimal-v10">
+@media (max-width:600px), (orientation:landscape) and (max-height:600px){
+body.stage-here .call-slot .call-stage:not(:fullscreen):not(.in-pip) .call-top,
+body.stage-here .call-slot .call-stage .call-capture-scope,
+body.stage-here .call-slot .call-stage .tile-actions,
+body.stage-here .call-slot .call-stage .call-resize{display:none!important}
+body.stage-here .call-slot .call-controls>.ctl:not(:has([data-act="mute"],[data-act="camera"],[data-act="wake"])){display:none!important}
+body.stage-here .call-slot .call-controls{justify-content:center!important;gap:12px!important;padding:6px 8px!important;overflow:visible!important}
+body.stage-here .call-slot .call-controls .ctl-main,body.stage-here .call-slot .call-controls .ctl-leave{width:42px;height:42px;min-height:42px}
+body.stage-here .call-slot .call-controls .ctl{height:42px;min-height:42px}
+body.stage-here .main .composer .attach-btn,body.stage-here .main .composer .camera-btn,body.stage-here .main .composer .v-create,body.stage-here .main .composer .input-tools{display:none!important}
+body.stage-here .main .composer{padding:5px 8px max(6px,env(safe-area-inset-bottom))}
+body.stage-here .main .thread-inner{padding:8px}
+body.stage-here .main .msg{gap:5px}
+body.stage-here .main .msg-col{max-width:88%}
+body.stage-here .main .msg-gutter{width:24px}
+body.stage-here .main .bubble{font-size:14px}
+}
+@media (orientation:landscape) and (max-height:600px){
+body.stage-here:not(.call-expanded) .main:has(.call-slot .call-stage){grid-template-rows:minmax(0,1fr) auto auto!important;grid-template-columns:minmax(0,55fr) minmax(0,45fr)!important}
+body.stage-here:not(.call-expanded) .main:has(.call-slot .call-stage)>.chat-head{display:none!important}
+body.stage-here:not(.call-expanded) .main>.call-slot:has(.call-stage){grid-row:1/4;align-self:stretch;min-height:0}
+body.stage-here:not(.call-expanded) .main>.call-slot .call-stage:not(:fullscreen){flex:1 1 0!important;height:auto!important;max-height:none!important;align-self:stretch;min-height:0!important}
+body.stage-here:not(.call-expanded) .main>.call-slot .call-body{flex:1 1 0;min-height:0!important;padding:5px!important}
+body.stage-here:not(.call-expanded) .main>.call-slot .call-tiles{display:grid!important;grid-auto-flow:row!important;grid-auto-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);grid-template-rows:none!important;grid-auto-columns:auto!important;gap:5px}
+body.stage-here:not(.call-expanded) .main>.call-slot .call-tiles>.call-tile{width:100%!important;height:100%!important;min-height:0!important}
+body.stage-here:not(.call-expanded) .main>.thread-wrap{grid-row:1!important}
+body.stage-here:not(.call-expanded) .main>.typing{grid-row:2!important}
+body.stage-here:not(.call-expanded) .main>.composer{grid-row:3!important}
+}
+</style>
+<script>
+(()=>{const mobile=()=>matchMedia('(max-width:600px), (orientation:landscape) and (max-height:600px)').matches&&document.body.classList.contains('stage-here');let pending=false;const latest=()=>{if(pending||!mobile())return;pending=true;requestAnimationFrame(()=>{pending=false;const t=document.querySelector('#thread');if(t&&mobile())t.scrollTop=t.scrollHeight})};const init=()=>{new MutationObserver(records=>{if(records.some(r=>r.target===document.body||r.target.closest?.('#messages')||[...r.addedNodes].some(n=>n.nodeType===1&&(n.id==='messages'||n.querySelector?.('#messages')))))latest()}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});window.addEventListener('resize',latest);latest()};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init()})();
+</script></head>
 <body>
   <div id="app"></div>
   <div id="layers"></div>
