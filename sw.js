@@ -1,5 +1,5 @@
 // Vela owns only its scoped shell cache. Private API/media responses bypass it.
-const VERSION='pwa-call-layout-v10';
+const VERSION='pwa-camera-recovery-v11';
 // Cache Storage is shared across all projects on this GitHub Pages origin.
 const PREFIX='vela-next-shell-'+new URL(self.registration.scope).pathname+'-';
 const CACHE=PREFIX+VERSION;
