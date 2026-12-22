@@ -1,0 +1,81 @@
+/* Installed Vela fits the *visible* viewport, including when Safari's keyboard opens.
+   Existing bootstrap updates --vela-visible-height. Desktop and non-call navigation
+   keep their normal layout. */
+@media (pointer: coarse) {
+  #app, .app { height: var(--vela-visible-height, 100dvh); }
+}
+
+@media (max-width: 679px), (pointer: coarse) and (max-width: 1100px) {
+  body.stage-here:not(.call-expanded) .main:has(> .call-slot > .call-stage:not([hidden]):not(.in-pip):not(:fullscreen)) {
+    --call-stage-height: min(57%, 510px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, var(--call-stage-height)) minmax(0, 1fr) auto auto;
+    min-height: 0;
+    min-width: 0;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  }
+  .main:has(> .call-slot > .call-stage:not([hidden]):not(.in-pip)) > .chat-head { display: none; }
+  .main > .call-slot:has(> .call-stage:not([hidden])) { min-height: 0; grid-area: 1 / 1; }
+  .main > .call-slot > .call-stage:not(:fullscreen):not(.in-pip) {
+    width: 100%; height: 100%; min-height: 0; max-height: none;
+  }
+  .call-slot .call-stage:not(:fullscreen):not(.in-pip) .call-top,
+  .call-slot .call-stage:not(:fullscreen):not(.in-pip) .call-resize,
+  .call-slot .call-stage:not(:fullscreen):not(.in-pip) .call-capture-scope { display: none; }
+  .call-slot .call-stage:not(:fullscreen):not(.in-pip) .call-body { padding: 4px 6px 0; min-height: 0; }
+  .call-slot .call-stage:not(.has-spot):not(:fullscreen):not(.in-pip) .call-tiles {
+    display: grid; grid-auto-flow: row; grid-template-columns: minmax(0,1fr);
+    grid-template-rows: none; grid-auto-rows: minmax(0,1fr); align-content: stretch; gap: 4px;
+  }
+  .call-slot .call-stage:not(.has-spot):not(:fullscreen):not(.in-pip) .call-tiles:has(> :nth-child(3)) {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .call-slot .call-stage:not(.has-spot):not(:fullscreen):not(.in-pip) .call-tiles > .call-tile {
+    width: 100%; height: 100%; aspect-ratio: auto; min-height: 0; border-radius: 12px; background: #15171d;
+  }
+  .call-slot .call-stage:not(:fullscreen):not(.in-pip) .call-tile video { object-fit: contain; }
+  .call-slot .call-stage:not(:fullscreen):not(.in-pip) .tile-actions { display: none; }
+  .call-slot .call-stage:not(:fullscreen):not(.in-pip) .tile-label { left: 6px; bottom: 5px; max-width: calc(100% - 12px); padding: 2px 8px; font-size: 12px; }
+
+  /* More keeps the real camera/capture, camera picker, and settings menus reachable. */
+  .call-slot .call-controls > .ctl:not(:has([data-act="mute"],[data-act="camera"],[data-act="wake"],[data-act="more"])) { display: none !important; }
+  .call-slot .call-stage .call-controls { flex-wrap: nowrap !important; justify-content: center; gap: clamp(4px,2vw,12px); padding: 4px 6px; }
+  .call-slot .call-controls .ctl-more { display: none; }
+  .call-slot .call-controls .ctl, .call-slot .call-controls .ctl-main, .call-slot .call-controls .ctl-leave {
+    width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 50%; flex: none;
+  }
+  .call-slot .call-controls .ctl-main svg, .call-slot .call-controls .ctl-leave svg { width: 20px; height: 20px; }
+
+  body.stage-here:not(.call-expanded) .main:has(> .call-slot > .call-stage:not([hidden])) > .thread-wrap { grid-area: 2 / 1; min-width: 0; min-height: 0; overflow: hidden; }
+  body.stage-here .main > .thread-wrap .thread { min-height: 0; overscroll-behavior: contain; }
+  body.stage-here .main .thread-inner { padding: 6px 10px; }
+  body.stage-here .main .msg { gap: 5px; }
+  body.stage-here .main .msg-col { max-width: 88%; }
+  body.stage-here .main .msg-gutter { width: 24px; }
+  body.stage-here .main .bubble { font-size: 14px; }
+  body.stage-here:not(.call-expanded) .main:has(> .call-slot > .call-stage:not([hidden])) > .typing { grid-area: 3 / 1; height: auto; min-height: 0; padding: 0 10px; }
+  body.stage-here:not(.call-expanded) .main:has(> .call-slot > .call-stage:not([hidden])) > :is(.composer,.blocked-note) { grid-area: 4 / 1; min-width: 0; }
+  body.stage-here .main .composer { padding: 4px 8px max(6px, env(safe-area-inset-bottom, 0px)); }
+  body.stage-here .main .composer :is(.attach-btn,.camera-btn,.v-create,.input-tools) { display: none; }
+  body.stage-here .main .composer .input-wrap:focus-within { border-color: var(--line); box-shadow: var(--shadow-sm); }
+  body.stage-here .main .composer textarea { font-size: 16px; }
+}
+
+/* Stack the two feeds to the left; let the conversation use the whole right pane. */
+@media (pointer: coarse) and (min-width: 680px) and (max-width: 1100px),
+       (orientation: landscape) and (max-width: 679px) and (max-height: 540px) {
+  body.stage-here:not(.call-expanded) .app:has(.call-slot > .call-stage:not([hidden]):not(.in-pip)) { grid-template-columns: minmax(0,1fr); }
+  body.stage-here:not(.call-expanded) .app:has(.call-slot > .call-stage:not([hidden]):not(.in-pip)) > .sidebar { display: none; }
+  body.stage-here:not(.call-expanded) .main:has(> .call-slot > .call-stage:not([hidden]):not(.in-pip):not(:fullscreen)) {
+    grid-area: 1 / 1; transform: none;
+    grid-template-columns: minmax(0,55fr) minmax(0,45fr);
+    grid-template-rows: minmax(0,1fr) auto auto;
+  }
+  body.stage-here:not(.call-expanded) .main > .call-slot:has(> .call-stage:not([hidden])) { grid-area: 1 / 1 / 4 / 2; }
+  body.stage-here:not(.call-expanded) .main:has(> .call-slot > .call-stage:not([hidden])) > .thread-wrap { grid-area: 1 / 2; }
+  body.stage-here:not(.call-expanded) .main:has(> .call-slot > .call-stage:not([hidden])) > .typing { grid-area: 2 / 2; }
+  body.stage-here:not(.call-expanded) .main:has(> .call-slot > .call-stage:not([hidden])) > :is(.composer,.blocked-note) { grid-area: 3 / 2; }
+  .call-slot .call-stage .call-controls { gap: clamp(2px,1.25vw,12px); padding-bottom: max(4px,env(safe-area-inset-bottom,0px)); }
+}
