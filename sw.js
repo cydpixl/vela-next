@@ -1,9 +1,11 @@
 // Keeps Vela's own app files on the device. Chats, media and calls always use the network.
-const VERSION='vela-8ddc53981402';
+const VERSION='vela-cb8c97d27727';
 const SCOPE=new URL(self.registration.scope),ROOT=SCOPE.href;
 // Cache Storage is shared across all projects on this GitHub Pages origin.
 const PREFIX='vela-next-shell-'+SCOPE.pathname+'-',CACHE=PREFIX+VERSION;
-const PRECACHE=["./","./manifest.webmanifest","./favicon.svg","./vela-mark.svg","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./icons/maskable-512.png","./assets/arcade-CtWXH-EA.js","./assets/board-BAsmEprT.js","./assets/boards-BuqrxrJl.js","./assets/cards-WgSo_943.js","./assets/chat-camera-DAM31vcy.js","./assets/choose-DeY1r5bp.js","./assets/draw-CqbQNC72.js","./assets/firebase-CmHsMBfv.js","./assets/hockey-Bw1OVA7g.js","./assets/index-BYtcnnvz.css","./assets/index-C-9Ri8hI.js","./assets/inter-latin-wght-normal-B-_oQOMI.woff2","./assets/memory-gvIJtGgo.js","./assets/pad-B4Jy1wun.js","./assets/paper-BN4_lWkm.js","./assets/sketch-BulcwBVC.js","./assets/words-CaYBiZAg.js"];
+const PRECACHE=["./","./manifest.webmanifest","./favicon.svg","./vela-mark.svg","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./icons/maskable-512.png","./assets/arcade-CMzYgj6O.js","./assets/board-Cwc4lnNN.js","./assets/boards-DGpmqU4C.js","./assets/cards-DXQDEmNg.js","./assets/chat-camera-DEsjmjHc.js","./assets/choose-DtzVIr5R.js","./assets/draw-CU3JM8_8.js","./assets/effects-CBN8kqOe.js","./assets/extras-BbQv3aWV.js","./assets/firebase-CmHsMBfv.js","./assets/gifts--yNukYbF.js","./assets/hockey-IHNEJ9uq.js","./assets/index-CArCmpMn.css","./assets/index-NkVcB0FW.js","./assets/inter-latin-wght-normal-B-_oQOMI.woff2","./assets/media-panel-2HSZDIVy.js","./assets/memory-7wQZEvqD.js","./assets/pad-Cx0m9v63.js","./assets/paper-nKJGd_Ye.js","./assets/qrcode-DJw-22Yv.js","./assets/schedule-CYFmxILl.js","./assets/settings-Bw04hoYx.js","./assets/sketch-BZQTg0Hx.js","./assets/snow-Do5N595I.js","./assets/stories-BhOVfTd9.js","./assets/voice-FVjpWogc.js","./assets/words-CFWezshQ.js"];
+// Emoji and gift card logos never change, so the first look is the only download.
+const ART='vela-next-art-1',art=url=>url.pathname.startsWith(SCOPE.pathname+'emoji/')||url.pathname.startsWith(SCOPE.pathname+'gift/');
 const files=new Set(PRECACHE.slice(1).map(path=>new URL(path,ROOT).href));
 const MARKER='<meta name="vela-shell-release" content="'+VERSION+'">';
 const kind=r=>(r.headers.get('content-type')||'').split(';',1)[0].trim().toLowerCase();
@@ -24,6 +26,7 @@ self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skip
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(PREFIX)&&key!==CACHE).map(key=>caches.delete(key))))));
 self.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url);
+ if(request.method==='POST'&&url.origin===SCOPE.origin&&url.pathname===SCOPE.pathname+'share'){event.respondWith(share(request));return;}
  if(request.method!=='GET'||url.origin!==SCOPE.origin||request.headers.has('Authorization')||request.headers.has('Range'))return;
  if(request.mode==='navigate'){
   if(url.pathname!==SCOPE.pathname&&url.pathname!==SCOPE.pathname+'index.html')return;
@@ -32,6 +35,31 @@ self.addEventListener('fetch',event=>{
    return await(await caches.open(CACHE)).match(ROOT)||new Response('Vela is offline. Reconnect and reopen the app.',{status:503,headers:{'Content-Type':'text/plain'}});
   })());return;
  }
+ if(art(url)){event.respondWith((async()=>{const cache=await caches.open(ART),hit=await cache.match(request.url);if(hit)return hit;const response=await fetch(request);if(usable(response)&&kind(response).startsWith('image/'))event.waitUntil(cache.put(request.url,response.clone()));return response;})());return;}
  if(!files.has(url.origin+url.pathname))return;
  event.respondWith((async()=>await(await caches.open(CACHE)).match(url.origin+url.pathname)||fetch(request))());
 });
+// Something shared from another app: keep it for a moment, then let the page ask who it's for.
+async function share(request){
+ try{
+  const data=await request.formData(),list=data.getAll('files').filter(f=>typeof f!=='string').slice(0,10),text=[data.get('title'),data.get('text'),data.get('url')].filter(x=>typeof x==='string'&&x).join('\n').slice(0,4000);
+  await caches.delete('vela-next-share');const box=await caches.open('vela-next-share');
+  await Promise.all(list.map((f,i)=>box.put(new URL('shared/'+i,ROOT),new Response(f))));
+  await box.put(new URL('shared/info',ROOT),new Response(JSON.stringify({text,files:list.map(f=>({name:f.name||'Shared file',type:f.type}))})));
+ }catch{}
+ return Response.redirect(ROOT+'?shared=1',303);
+}
+// Messages and calls that arrive while Vela is closed or behind something else.
+self.addEventListener('push',event=>event.waitUntil((async()=>{
+ let d={};try{d=event.data.json();}catch{}
+ const pages=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+ if(pages.some(c=>c.url.startsWith(ROOT)&&c.focused&&c.visibilityState==='visible'))return;
+ const call=d.type==='call';
+ await self.registration.showNotification(d.title||'Vela',{body:d.body||'New message',tag:d.tag||'vela',renotify:true,icon:ROOT+'icons/icon-192.png',badge:ROOT+'icons/icon-192.png',requireInteraction:call,vibrate:call?[300,150,300,150,300]:[80],data:{cid:d.cid||''}});
+ try{if(!call)await self.navigator.setAppBadge?.();}catch{}
+})()));
+self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil((async()=>{
+ const cid=event.notification.data?.cid||'',page=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).find(c=>c.url.startsWith(ROOT));
+ if(page){await page.focus().catch(()=>{});if(cid)page.postMessage({type:'open-chat',cid});return;}
+ await self.clients.openWindow(ROOT+(cid?'?chat='+encodeURIComponent(cid):''));
+})());});
