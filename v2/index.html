@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="v2-release" content="0fbfa7ce6029">
+  <script>
+    if (location.hostname === 'cydpixl.github.io.') location.replace(location.href.replace('.io.', '.io'));
+    try {var w = localStorage.getItem('v2.water') || 'auto'; document.documentElement.dataset.water = w === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'ink' : 'milk') : w;} catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#e9edee">
+  <meta name="description" content="V2 — your people, as living drops of glass.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="V2">
+  <meta name="referrer" content="no-referrer">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <!-- STARTUP -->
+  <style>html{background:#e9edee}html[data-water=ink]{background:#07090b}body{margin:0;overflow:hidden}</style>
+  <title>V2</title>
+  <script type="module" crossorigin src="/vela-next/v2/assets/index-DH6jGkxt.js"></script>
+  <link rel="stylesheet" crossorigin href="/vela-next/v2/assets/index-CQEdaQGO.css">
+</head>
+<body>
+  <canvas id="water" aria-hidden="true"></canvas>
+  <div id="pool"></div>
+  <main id="view" hidden></main>
+  <div id="call" hidden></div>
+  <div id="say" role="status" aria-live="polite"></div>
+</body>
+</html>
