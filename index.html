@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="vela-shell-release" content="vela-f3c818793e6e">
+  <meta name="vela-shell-release" content="vela-36f659e01870">
   <script>
     // GitHub Pages also serves this DNS spelling, but Vela's API uses the canonical origin.
     if (location.hostname === 'cydpixl.github.io.') {
@@ -13,13 +13,13 @@
     try {
       const look = JSON.parse(localStorage.getItem('vela.next.look') || 'null'), root = document.documentElement;
       if (look && look.theme) {root.dataset.theme = look.theme; if (look.tint) root.dataset.tint = look.tint; root.style.cssText = look.style + (/^#[0-9a-f]{6}$/i.test(look.accent) ? ';--accent:' + look.accent : '');}
-      else {const t = Object.keys(localStorage).filter(k => k.startsWith('vela.next.prefs.')).map(k => JSON.parse(localStorage.getItem(k))?.theme)[0] || 'night';
+      else {const t = Object.keys(localStorage).filter(k => k.startsWith('vela.next.prefs.')).map(k => JSON.parse(localStorage.getItem(k))?.theme)[0] || 'black';
       document.documentElement.dataset.theme = t === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;}
     } catch {}
   </script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
   <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a0d19" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta name="description" content="Vela — private messages, voice and video calls with friends.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,9 +31,9 @@
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <title>Vela</title>
   <meta name="referrer" content="no-referrer">
-  <script type="module" crossorigin src="/vela-next/assets/index-COMU0GAt.js"></script>
+  <script type="module" crossorigin src="/vela-next/assets/index-bqkjMecq.js"></script>
   <link rel="modulepreload" crossorigin href="/vela-next/assets/firebase-CmHsMBfv.js">
-  <link rel="stylesheet" crossorigin href="/vela-next/assets/index-CArCmpMn.css">
+  <link rel="stylesheet" crossorigin href="/vela-next/assets/index-D2YmvFZK.css">
 </head>
 <body>
   <div id="app"></div>
