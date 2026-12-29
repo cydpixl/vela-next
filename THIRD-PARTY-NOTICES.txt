@@ -589,3 +589,9 @@ Apache License
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+==========================================================================
+
+Ice hockey sounds (CC0 1.0, public domain), cut from recordings on Freesound.org:
+skate 593623 Rehanjo, scrape 249833 splodge123, stick 707784 TheGreenEyedGhost, stick tap 154778 jpkweli, boards 450719 kyles, net 816988 and 813411 Luisa_Sanchez, horn 131930 mcpable, cheer 264377 HowardV, clap 462362 Breviceps.
+https://creativecommons.org/publicdomain/zero/1.0/
